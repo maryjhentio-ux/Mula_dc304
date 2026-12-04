@@ -1,23 +1,20 @@
 "use client";
 
-type ErrorProps = {
-  error: Error & { digest?: string };
-  retry: () => void;
-};
-
-export default function ProjectsError({
+export default function Error({
   error,
-  retry,
-}: ErrorProps) {
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) {
   return (
-    <main>
-      <h1>Something Went Wrong!</h1>
+    <div>
+      <h1>Error</h1>
+      <p>Demo error. This project failed to load. Please try again.</p>
 
-      <p>{error.message}</p>
-
-      <button onClick={() => retry()}>
-        Try Again
+      <button onClick={() => reset()}>
+        Retry
       </button>
-    </main>
+    </div>
   );
 }
