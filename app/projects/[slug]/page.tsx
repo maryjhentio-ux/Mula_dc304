@@ -1,3 +1,5 @@
+import { projects } from "@/lib/projects";
+import { notFound } from "next/navigation";
 import FavoriteButton from "./favorite-button";
 
 type Props = {
@@ -7,12 +9,19 @@ type Props = {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
 
+  const project = projects.find(
+    (item) => item.id === Number(slug)
+  );
+
+  if (!project) {
+    notFound();
+  }
+
   return (
     <div>
-      <h1>Project Details</h1>
-      <p>Project: {slug}</p>
+     <h1>{project.name}</h1>
 
-      <p>This is the project description.</p>
+      <p>{project.description}</p>
 
       <FavoriteButton />
     </div>

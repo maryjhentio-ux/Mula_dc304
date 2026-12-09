@@ -1,27 +1,17 @@
-
-export type Project = {
-  slug: string;
-  name: string;
-  description: string;
-};
-
-export const projects: Project[] = [
+export const projects = [
   {
-    slug: "pc-track",
-    name: "PC Track",
-    description:
-      "A Personal Collection Business Management System that helps manage customers, debts, payments, products, and inventory.",
-  },
-  {
-    slug: "mary-jhens-coffee",
+    id: 1,
     name: "Mary Jhen's Coffee",
-    description:
-      "A Coffee Inventory Management System designed to organize coffee products, stock records, suppliers, and inventory movements.",
+    description: "A coffee inventory management system.",
   },
   {
-    slug: "my-mini-site",
-    name: "My Mini Site",
-    description:
-      "A simple personal website created using React to display information about me and my projects.",
+    id: 2,
+    name: "PC Track",
+    description: "A Personal Collection Business Management System.",
+  },
+  {
+    id: 3,
+    name: "Personal Website",
+    description: "A personal website created using Next.js.",
   },
 ];
